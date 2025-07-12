@@ -5,7 +5,7 @@
 
 This is a Vagrant plugin to sysprep Windows.
 
-**NB** This was only tested with Vagrant 2.2.14 and Windows Server 2016/2019 and Windows 10 1809.
+**NB** This was only tested with Vagrant 2.4.7 and Windows Server 2022/2025 and Windows 11 24H2.
 
 # Installation
 
@@ -29,7 +29,7 @@ To troubleshoot, set the `VAGRANT_LOG` environment variable to `debug`.
 In this repo there's an example [Vagrantfile](Vagrantfile). Use it to launch
 an example.
 
-First install the [Base Windows 2019 Box](https://github.com/rgl/windows-vagrant).
+First install the [Base Windows 2022 UEFI Box](https://github.com/rgl/windows-vagrant).
 
 Then launch the example:
 
