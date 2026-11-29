@@ -1,5 +1,6 @@
 *.gem
 .bundle
 pkg/
+tmp/
 tags
 .vagrant/

@@ -5,7 +5,7 @@
 
 This is a Vagrant plugin to sysprep Windows.
 
-**NB** This was only tested with Vagrant 2.4.7 and Windows Server 2022/2025 and Windows 11 24H2.
+**NB** This was only tested with Vagrant 2.4.9 and Windows Server 2022/2025 and Windows 11 24H2.
 
 # Installation
 
@@ -49,6 +49,7 @@ sudo apt install bundler libxml2-dev zlib1g-dev
 Then use it to install the dependencies:
 
 ```bash
+bundle config set --local path "$PWD/tmp/bundle-cache"
 bundle
 ```
 
