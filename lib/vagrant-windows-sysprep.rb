@@ -71,6 +71,7 @@ module VagrantPlugins
               sleep 10
             end
 
+            @machine.ui.info "Starting computer..."
             options = {}
             options[:provision_ignore_sentinel] = false
             @machine.action(:up, options)

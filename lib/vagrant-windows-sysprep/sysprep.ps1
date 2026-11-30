@@ -343,6 +343,7 @@ if (Test-Path $sysprepSucceededTagPath) {
     Remove-Item -Force $sysprepSucceededTagPath
 }
 C:/Windows/System32/Sysprep/sysprep.exe `
+    /mode:vm `
     /generalize `
     /oobe `
     /quiet `
