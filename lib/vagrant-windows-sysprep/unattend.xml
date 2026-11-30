@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     sysprep copies this file to C:\Windows\Panther\unattend.xml
-    the logs are stored at C:\Windows\Panther\setupact.log
+    the logs are stored in the following directories:
+        generalize phase: C:\Windows\System32\Sysprep\Panther
+        specialize phase: C:\Windows\Panther
+        oobe phase:       C:\Windows\Panther\UnattendGC
 -->
 <unattend xmlns="urn:schemas-microsoft-com:unattend">
     <settings pass="generalize">
