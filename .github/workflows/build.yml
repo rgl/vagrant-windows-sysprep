@@ -13,7 +13,7 @@ jobs:
           bundle config set --local path "$PWD/tmp/bundle-cache"
           bundle
       - name: Build
-        run: rake
+        run: bundle exec rake
       - name: Archive
         uses: actions/upload-artifact@v7
         with:

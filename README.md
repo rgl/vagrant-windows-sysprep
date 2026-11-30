@@ -56,7 +56,7 @@ bundle
 Build this plugin gem:
 
 ```bash
-rake
+bundle exec rake
 ```
 
 Then install it into your local vagrant installation:
@@ -68,5 +68,5 @@ vagrant plugin install pkg/vagrant-windows-sysprep-*.gem
 You can later run everything in one go:
 
 ```bash
-rake && vagrant plugin uninstall vagrant-windows-sysprep && vagrant plugin install pkg/vagrant-windows-sysprep-*.gem
+bundle exec rake && vagrant plugin uninstall vagrant-windows-sysprep && vagrant plugin install pkg/vagrant-windows-sysprep-*.gem
 ```
