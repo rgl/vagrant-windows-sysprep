@@ -77,6 +77,8 @@ trap {
     Exit 1
 }
 
+$Host.UI.RawUI.WindowTitle = 'WARNING :: vagrant-windows-sysprep :: do NOT touch anything :: WARNING'
+
 Write-Host @"
 WARNING WARNING WARNING WARNING WARNING WARNING
 
