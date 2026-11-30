@@ -100,11 +100,6 @@ if ($renameAdministratorToUsername) {
     Get-LocalUser -Name Administrator | Rename-LocalUser -NewName $Username
 }
 
-Write-Host 'Waiting for WinRM to be running...'
-while ((Get-Service WinRM).Status -ne 'Running') {
-    Start-Sleep -Seconds 5
-}
-
 # disable auto logon.
 # see https://learn.microsoft.com/en-us/windows/win32/secauthn/msgina-dll-features
 # see http://www.pinvoke.net/default.aspx/advapi32.lsaretrieveprivatedata
@@ -312,6 +307,23 @@ Remove-ItemProperty `
     ) `
     -ErrorAction SilentlyContinue
 
+# enable the remote access services.
+@(
+    'WinRM'
+    'sshd'
+) | ForEach-Object {
+    $service = Get-Service -Name $_ -ErrorAction SilentlyContinue
+    if ($service) {
+        Write-Host "Enabling the $_ service..."
+        $result = sc.exe config $_ start= delayed-auto
+        if ($result -ne '[SC] ChangeServiceConfig SUCCESS') {
+            throw "sc.exe config $_ failed with $result"
+        }
+        Write-Host "Starting the $_ service..."
+        Start-Service -Name $_
+    }
+}
+
 Write-Host 'Logging off...'
 logoff
 '@ `
@@ -348,6 +360,20 @@ Write-Host 'Ensuring the windows image state is IMAGE_STATE_GENERALIZE_RESEAL_TO
 $imageState = (Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Setup\State).ImageState
 if ($imageState -ne 'IMAGE_STATE_GENERALIZE_RESEAL_TO_OOBE') {
     throw "the windows image state $imageState is not the expected IMAGE_STATE_GENERALIZE_RESEAL_TO_OOBE."
+}
+
+# disable the remote access services.
+# NB they will be enabled by $unattendPs1 script (created above) after the oobe
+#    phase is complete.
+@(
+    'WinRM'
+    'sshd'
+) | ForEach-Object {
+    $service = Get-Service -Name $_ -ErrorAction SilentlyContinue
+    if ($service) {
+        Write-Host "Disabling the $_ service..."
+        Set-Service -Name $_ -StartupType Disabled
+    }
 }
 
 Write-Host 'Stopping computer...'
